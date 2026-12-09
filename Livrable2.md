@@ -7,11 +7,9 @@
 
 **Broche utilisée :** A0.
 
-Le capteur est lu à l'aide de la fonction `adc.read()` de MicroPython.
-
-Les valeurs sont affichées dans la console série.
-
-**Résultat :** Le capteur a été testé, mais les lectures obtenues étaient instables. Une calibration et une vérification du branchement sont nécessaires.
+- Type : analogique.
+- Résultat : lectures variables entre environ 940 et 1815 lors du test.
+- Statut : lecture analogique confirmée, calibration à effectuer.
 
 ### 2. Lecture du capteur numérique
 
