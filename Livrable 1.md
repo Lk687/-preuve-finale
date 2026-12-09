@@ -6,68 +6,91 @@ Le projet consiste à concevoir une mini-serre intelligente à l'aide d'une cart
 
 Le problème choisi est le manque de surveillance des conditions environnementales nécessaires à la croissance d'une plante.
 
-Le prototype utilisera des capteurs pour mesurer les conditions de son environnement. Selon les valeurs mesurées, le système pourra ajuster automatiquement son éclairage et signaler les situations anormales.
+Le système utilise différents capteurs pour mesurer les conditions de son environnement, notamment l'humidité du sol, la température et l'humidité de l'air.
 
-L'objectif est de créer un système autonome, interactif et capable de réagir intelligemment aux changements de son environnement.
+Selon les valeurs mesurées, le système pourra commander automatiquement son éclairage et signaler les situations anormales à l'aide d'un avertisseur sonore.
+
+L'objectif est de créer un système autonome, interactif et capable de réagir aux changements de son environnement.
 
 ## 2. Diagramme fonctionnel
 
-Le système suivra les étapes suivantes :
-
-1. Démarrer la carte ESP32.
-2. Lire les données des capteurs.
-3. Vérifier si les valeurs sont valides.
-4. Interpréter les mesures.
-5. Déterminer le mode de fonctionnement.
-6. Commander les sorties.
-7. Afficher l'état du système.
-8. Recommencer les lectures automatiquement.
+```text
+             ENTRÉES
+                 |
+       +---------+---------+
+       |                   |
+       v                   v
+ Capteur humidité      Capteur DHT11
+     du sol          Température et humidité
+       |                   |
+       +---------+---------+
+                 |
+                 v
+       +-------------------+
+       | Arduino Nano ESP32|
+       |                   |
+       | Lecture des       |
+       | capteurs          |
+       | Interprétation    |
+       | des données       |
+       | Gestion des modes|
+       +-------------------+
+                 |
+                 v
+              SORTIES
+                 |
+       +---------+---------+
+       |         |         |
+       v         v         v
+      DEL      Buzzer     LCD
+      PWM      sonore    0802A
+       |         |         |
+       +---------+---------+
+                 |
+                 v
+       Affichage et réaction
+       du système
+```
 
 ## 3. Liste préliminaire des composants
 
 | Composant | Utilité |
 |---|---|
 | Arduino Nano ESP32 | Contrôle du système |
-| Capteur de luminosité analogique | Mesurer la lumière ambiante |
+| Capteur d'humidité du sol | Mesurer l'humidité du sol |
 | Capteur DHT11 | Mesurer la température et l'humidité de l'air |
-| Module DEL | Éclairage contrôlé par PWM |
-| Deuxième DEL | Indiquer l'état du système |
-| Bouton poussoir | Changer de mode |
-| Matrice DEL 8×8 HT16K33 | Afficher les informations |
+| Module DEL simple | Contrôler l'éclairage avec PWM |
+| Buzzer Keyestudio | Signaler une situation anormale |
+| Écran LCD 0802A | Afficher les informations du système |
+| Fils Dupont | Effectuer les branchements |
 
-
-## 4. Attribution préliminaire des broches
+## 4. Attribution des broches
 
 | Composant | Broche |
 |---|---|
-| Capteur de luminosité | A2 |
-| Capteur DHT22 | D2 |
-| DEL avec PWM | A1 |
-| DEL d'état | G4 |
-| Bouton | D3 |
-| Matrice HT16K33 SDA | A4 |
-| Matrice HT16K33 SCL | A5 |
+| Capteur d'humidité du sol | A0 |
+| Capteur DHT11 | D2 |
+| Module DEL simple | D5 |
+| Buzzer Keyestudio | D7 |
+| Écran LCD 0802A | À déterminer |
 
-Les branchements définitifs seront vérifiés lors du montage.
+Les broches des capteurs et des sorties testées ont été utilisées lors des essais individuels. Le branchement de l'écran LCD sera déterminé lors de son intégration.
 
 ## 5. Répartition du travail
 
-**Membre 1 :**
-- Programmation des capteurs.
-- Lecture et interprétation des données.
-- Calibration des valeurs.
-- Détection des erreurs.
+Le projet est réalisé individuellement.
 
-**Membre 2 :**
+**Responsabilités de l'étudiant :**
+- Programmation et lecture des capteurs.
+- Interprétation des données.
 - Programmation des sorties.
-- Gestion des modes.
-- Affichage des informations.
-- Préparation du montage.
-
-**Travail collectif :**
-- Intégration du système.
+- Gestion des modes de fonctionnement.
+- Intégration des composants.
 - Tests et corrections.
-- Documentation.
-- Démonstration finale.
+- Documentation et préparation de la démonstration.
 
 ## 6. Dépôt GitHub
+
+Lien du dépôt :
+
+https://github.com/Lk687/-preuve-finale/tree/main
