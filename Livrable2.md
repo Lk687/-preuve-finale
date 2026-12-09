@@ -45,13 +45,19 @@ Le programme active et désactive le buzzer avec les commandes `on()` et `off()`
 
 **Résultat :** Le buzzer sonne pendant une seconde, puis s'arrête pendant une seconde. Le cycle recommence.
 
-### 5. Composant nouveau
+### 5. Documentation du nouveau composant
 
-**Composant choisi :** Écran LCD 0802A.
+**Composant :** Écran LCD 0802A.
 
-L'écran LCD sera utilisé pour afficher les informations de la mini-serre, notamment la température et l'humidité mesurées.
+L'écran LCD 0802A permet d'afficher 8 caractères sur 2 lignes. Il possède un connecteur parallèle de 14 broches.
 
-**Documentation :** À compléter après consultation de la documentation technique du modèle.
+Il utilise les broches d'alimentation, de contrôle et de données pour communiquer avec un microcontrôleur.
+
+La documentation technique consultée est celle de la famille SC0802A. Elle décrit les fonctions des 14 broches et le fonctionnement de l'écran.
+
+**Utilité dans le projet :** afficher les informations de la mini-serre, notamment la température, l'humidité et l'état du système.
+
+**État :** composant identifié; branchement et programmation à réaliser.
 
 ### 6. Conclusion
 
