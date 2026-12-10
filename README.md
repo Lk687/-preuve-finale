@@ -104,3 +104,6 @@ ChatGPT a été utilisé comme outil d'aide pour comprendre certaines erreurs, c
 ## 11. Dépôt GitHub
 
 [Consulter le dépôt du projet](https://github.com/Lk687/-preuve-finale/tree/main)
+
+## 12. Vidéo de démonstration
+https://drive.google.com/file/d/1rEu6I2sSYjgwaeLennQf1B7kkDYn0NwZ/view?usp=sharing
