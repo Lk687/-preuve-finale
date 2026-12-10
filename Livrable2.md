@@ -1,70 +1,58 @@
-# Livrable 2 — Prototype des entrées et sorties
-## Projet : Mini-serre intelligente
+# Livrable 2 – Tests des composants
 
-### 1. Lecture du capteur analogique
+## 1. Capteur analogique : humidité du sol
 
-**Composant :** Capteur d'humidité du sol.
+Le capteur d'humidité du sol est branché à la broche A0 de l'Arduino Nano ESP32.
 
-**Broche utilisée :** A0.
+J'ai utilisé une lecture analogique avec `ADC` pour obtenir les valeurs du capteur.
 
-- Type : analogique.
-- Résultat : lectures variables entre environ 940 et 1815 lors du test.
-- Statut : lecture analogique confirmée, calibration à effectuer.
+**Résultats des tests :**
+- À sec, certaines lectures étaient de 0.
+- Avec du papier humide autour des deux tiges métalliques, les lectures ont atteint environ 405 à 411.
+- Les valeurs variaient beaucoup d'un essai à l'autre.
 
-### 2. Lecture du capteur numérique
+**Conclusion :** Le capteur réagit à l'humidité, mais ses lectures sont instables. Une calibration serait nécessaire pour obtenir des mesures plus fiables.
 
-**Composant :** DHT11.
+## 2. Capteur numérique : température et humidité de l'air
 
-**Broche utilisée :** D2.
+Le capteur DHT11 est branché à la broche D2.
 
-Le capteur mesure la température et l'humidité de l'air.
+Il permet de mesurer la température et l'humidité de l'air.
 
-Les données sont récupérées avec les fonctions `temperature()` et `humidity()`.
+**Résultats des tests :**
+- Température observée : environ 23 à 25 °C.
+- Humidité de l'air observée : environ 20 à 26 %.
 
-**Résultat :** Le test a fonctionné. Des températures d'environ 24 °C et une humidité de l'air d'environ 26 à 27 % ont été affichées dans la console.
+**Conclusion :** Le capteur fonctionne et transmet des mesures à la carte ESP32.
 
-### 3. Commande de la sortie analogique (PWM)
+## 3. Sortie analogique : LED avec PWM
 
-**Composant :** Module DEL simple Keyestudio.
+La LED est branchée à la broche D5.
 
-**Broche utilisée :** D5.
+J'ai utilisé le signal PWM pour contrôler son intensité lumineuse.
 
-Le programme utilise le PWM pour faire varier progressivement la luminosité de la DEL.
+**Résultat :** La LED s'allume et son intensité peut être contrôlée par le programme.
 
-**Résultat :** La DEL augmente et diminue progressivement en luminosité.
+## 4. Sortie numérique : buzzer
 
-### 4. Commande de la sortie numérique
+Le buzzer est branché à la broche D7.
 
-**Composant :** Buzzer Keyestudio.
+J'ai utilisé une sortie numérique pour l'activer et le désactiver.
 
-**Broche utilisée :** D7.
+**Résultat :** Le buzzer fonctionne et produit un son lorsque le programme l'active.
 
-Le programme active et désactive le buzzer avec les commandes `on()` et `off()`.
+## 5. Nouveau composant : écran LCD 0802A
 
-**Résultat :** Le buzzer sonne pendant une seconde, puis s'arrête pendant une seconde. Le cycle recommence.
+J'ai choisi un écran LCD 0802A comme nouveau composant pour le projet.
 
-### 5. Documentation du nouveau composant
+J'ai consulté sa documentation afin de comprendre son fonctionnement et ses connexions. Cet écran possède deux lignes de huit caractères et des broches de connexion parallèles.
 
-**Composant :** Écran LCD 0802A.
+**Limitation :** L'écran n'a pas encore été branché ni testé avec l'ESP32. Il n'est donc pas intégré au prototype final.
 
-L'écran LCD 0802A permet d'afficher 8 caractères sur 2 lignes. Il possède un connecteur parallèle de 14 broches.
+## 6. Conclusion
 
-Il utilise les broches d'alimentation, de contrôle et de données pour communiquer avec un microcontrôleur.
+Les tests ont permis de vérifier le fonctionnement du DHT11, de la LED contrôlée par PWM et du buzzer.
 
-La documentation technique consultée est celle de la famille SC0802A. Elle décrit les fonctions des 14 broches et le fonctionnement de l'écran.
+Le capteur d'humidité du sol réagit à l'humidité, mais ses mesures sont instables et nécessitent une calibration.
 
-**Utilité dans le projet :** afficher les informations de la mini-serre, notamment la température, l'humidité et l'état du système.
-
-**État :** composant identifié; branchement et programmation à réaliser.
-
-### 6. Conclusion
-
-Les essais individuels du DHT11, de la DEL commandée par PWM et du buzzer ont fonctionné.
-
-Le capteur d'humidité du sol a été testé, mais ses lectures doivent être stabilisées.
-
-L'intégration de l'écran LCD et du système complet reste à réaliser.
-
-### 7. Dépôt GitHub
-
-https://github.com/Lk687/-preuve-finale/tree/main
+L'écran LCD 0802A a été identifié et sa documentation consultée, mais son intégration reste à faire.
