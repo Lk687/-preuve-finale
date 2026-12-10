@@ -89,7 +89,13 @@ Le projet est réalisé individuellement.
 - Tests et corrections.
 - Documentation et préparation de la démonstration.
 
-## 6. Dépôt GitHub
+## 6. Précision sur l'écran LCD 0802A
+
+L'écran LCD 0802A a été choisi comme nouveau composant pour le projet. Sa documentation a été consultée afin de comprendre son fonctionnement et ses connexions.
+
+Cependant, l'écran n'a pas été branché ni testé avec l'Arduino Nano ESP32. Il n'est donc pas intégré au prototype final. Les informations du système sont actuellement affichées dans la console série de l'ordinateur.
+
+## 7. Dépôt GitHub
 
 Lien du dépôt :
 
