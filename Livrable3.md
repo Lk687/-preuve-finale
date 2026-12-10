@@ -1,12 +1,23 @@
-## Premier test du scénario complet
+## Test du scénario complet
 
-Le système a été testé avec l'Arduino Nano ESP32 et les composants branchés.
+Le scénario principal de la serre intelligente a été testé avec l'Arduino Nano ESP32.
 
-Les résultats obtenus :
-- Le capteur DHT11 mesure la température et l'humidité de l'air.
-- Le capteur analogique mesure l'humidité du sol.
-- Lorsque la valeur du sol est inférieure au seuil de 1200, le programme déclenche une alerte.
-- Lorsqu'une alerte est détectée, la LED s'allume et le buzzer sonne.
-- Lorsque la valeur dépasse le seuil, le système affiche « Serre en fonctionnement normal ».
+Le système utilise deux capteurs :
+- Un DHT11 pour mesurer la température et l'humidité de l'air.
+- Un capteur analogique pour obtenir une valeur liée à l'humidité du sol.
 
-**Limite observée :** les valeurs du capteur d'humidité du sol sont parfois instables. Une calibration et une vérification supplémentaires seraient nécessaires.
+Deux modes de fonctionnement ont été programmés :
+
+**Mode automatique :**
+- Le système lit les capteurs toutes les deux secondes.
+- Si la valeur du sol est inférieure à 1200 ou si la température dépasse 30 °C, une alerte est déclenchée.
+- La LED s'allume et le buzzer sonne en cas d'alerte.
+
+**Mode manuel :**
+- L'utilisateur change de mode avec un bouton-poussoir.
+- La LED s'éteint et le buzzer s'arrête.
+- Les capteurs continuent de prendre des mesures.
+
+**Résultats :** les deux modes ont été testés et le changement de mode fonctionne avec le bouton.
+
+**Limite connue :** les valeurs du capteur d'humidité du sol sont variables et nécessitent une calibration supplémentaire.
